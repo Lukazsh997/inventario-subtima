@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "apps.dashboard",
     "apps.reports",
     "apps.documents",
+    "apps.helpdesk",
 ]
 
 MIDDLEWARE = [

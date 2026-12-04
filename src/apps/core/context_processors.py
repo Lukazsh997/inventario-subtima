@@ -11,8 +11,14 @@ def app_context(request):
         from apps.alerts.services import open_alert_count
 
         open_alerts = open_alert_count()
+    new_tickets = 0
+    if Capability.TICKETS_VIEW in caps:
+        from apps.helpdesk.models import Ticket, TicketStatus
+
+        new_tickets = Ticket.objects.filter(status=TicketStatus.NEW).count()
     return {
         "open_alerts": open_alerts,
+        "new_tickets": new_tickets,
         "ORG_NAME": settings.ORG_NAME,
         "ORG_UNIT_NAME": settings.ORG_UNIT_NAME,
         "APP_VERSION": settings.APP_VERSION,

@@ -32,6 +32,10 @@
       </div>
       <ul class="nav flex-column px-2 flex-grow-1">
         <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'core:home' %}"><i class="bi bi-speedometer2"></i> Painel</a></li>
+        {% if "tickets.view" in caps %}
+        <li class="app-nav-section">Atendimento</li>
+        <li class="nav-item"><a class="nav-link {% active_if '/chamados' %}" href="{% url 'helpdesk:board' %}"><i class="bi bi-kanban"></i> Chamados{% if new_tickets %} <span class="badge rounded-pill text-bg-primary ms-auto" aria-label="{{ new_tickets }} chamados novos">{{ new_tickets }}</span>{% endif %}</a></li>
+        {% endif %}
         {% if "inventory.view" in caps %}
         <li class="app-nav-section">Estoque</li>
         <li class="nav-item"><a class="nav-link {% active_if '/estoque/ler' %}" href="{% url 'catalog:scan' %}"><i class="bi bi-qr-code-scan"></i> Ler etiqueta</a></li>

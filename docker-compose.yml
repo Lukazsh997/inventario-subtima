@@ -45,11 +45,11 @@ services:
       retries: 10
 
   app:
-    image: ${APP_IMAGE:-patrimonio-ti}:${APP_VERSION:-1.0.0-rc.1}
+    image: ${APP_IMAGE:-patrimonio-ti}:${APP_VERSION:-1.1.0}
     build:
       context: .
       args:
-        APP_VERSION: ${APP_VERSION:-1.0.0-rc.1}
+        APP_VERSION: ${APP_VERSION:-1.1.0}
     # A imagem é construída no servidor a partir do Dockerfile; nunca é baixada de registro.
     pull_policy: build
     restart: unless-stopped
@@ -72,7 +72,7 @@ services:
       - ${BACKUP_PATH:-backups}:/backups
 
   scheduler:
-    image: ${APP_IMAGE:-patrimonio-ti}:${APP_VERSION:-1.0.0-rc.1}
+    image: ${APP_IMAGE:-patrimonio-ti}:${APP_VERSION:-1.1.0}
     pull_policy: never  # usa a imagem construída pelo serviço app
     restart: unless-stopped
     command: ["scheduler"]
@@ -92,7 +92,7 @@ services:
 
   proxy:
     # HTTPS na frente do app (Caddy). Certificado próprio do órgão em ./certs ou gerado pelo Caddy.
-    image: ${APP_IMAGE:-patrimonio-ti}-proxy:${APP_VERSION:-1.0.0-rc.1}
+    image: ${APP_IMAGE:-patrimonio-ti}-proxy:${APP_VERSION:-1.1.0}
     build:
       context: ./docker/proxy
     pull_policy: build

@@ -28,7 +28,7 @@ Os dados ficam todos em volumes nomeados. Recriar, atualizar ou reiniciar contai
 ### Portainer Stacks
 
 - **Opção recomendada:** *Stacks → Add stack → Repository*, apontando para o repositório Git. O Portainer faz o build pelo `Dockerfile`. Informe as variáveis em *Environment variables* ou carregue o `.env`.
-- **Alternativa:** faça o build da imagem no servidor (`docker build -t patrimonio-ti:1.0.0-rc.1 .`) e cole o `docker-compose.yml` no *Web editor*. A seção `build` é ignorada quando a imagem já existe.
+- **Alternativa:** faça o build da imagem no servidor (`docker build -t patrimonio-ti:1.1.0 .`) e cole o `docker-compose.yml` no *Web editor*. A seção `build` é ignorada quando a imagem já existe.
 
 ## HTTPS (necessário para a câmera do celular)
 

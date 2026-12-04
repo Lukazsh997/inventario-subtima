@@ -1,0 +1,26 @@
+<form class="row g-2 mb-3" method="get">
+  {% if days %}<input type="hidden" name="resolvidos" value="{{ days }}">{% endif %}
+  {% if status %}<input type="hidden" name="situacao" value="{{ status }}">{% endif %}
+  <div class="col-12 col-lg-3"><input class="form-control" type="search" name="q" value="{{ f.q }}" placeholder="Nº, assunto, solicitante, setor ou patrimônio" aria-label="Buscar"></div>
+  <div class="col-6 col-lg-3">
+    <select name="responsavel" class="form-select" aria-label="Responsável" onchange="this.form.submit()">
+      <option value="">Todos os responsáveis</option>
+      <option value="meus" {% if f.responsavel == "meus" %}selected{% endif %}>Meus chamados</option>
+      <option value="sem" {% if f.responsavel == "sem" %}selected{% endif %}>Sem responsável</option>
+      {% for u in technicians %}<option value="{{ u.pk }}" {% if f.responsavel == u.pk|stringformat:"d" %}selected{% endif %}>{{ u.full_name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-lg-2">
+    <select name="setor" class="form-select" aria-label="Setor" onchange="this.form.submit()">
+      <option value="">Todos os setores</option>
+      {% for s in sectors %}<option value="{{ s.pk }}" {% if f.setor == s.pk|stringformat:"d" %}selected{% endif %}>{{ s.acronym|default:s.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-lg-2">
+    <select name="prioridade" class="form-select" aria-label="Prioridade" onchange="this.form.submit()">
+      <option value="">Todas as prioridades</option>
+      {% for v, l in priorities %}<option value="{{ v }}" {% if f.prioridade == v|stringformat:"d" %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-lg-2"><button class="btn btn-outline-secondary w-100" type="submit"><i class="bi bi-search"></i> Filtrar</button></div>
+</form>

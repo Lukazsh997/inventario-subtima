@@ -85,6 +85,18 @@ Nenhuma operação é apagada ou editada. Para corrigir, o **administrador** abr
 - **"Materiais sem estoque"** no painel conta todos os materiais ativos com saldo 0, inclusive os que nunca tiveram entrada.
 - **Relatórios:** escolha o relatório, aplique os filtros e use **PDF** (A4, para imprimir ou arquivar) ou **CSV** (abre direto no Excel ou no LibreOffice). O relatório *Histórico individual de equipamento* aceita a leitura da etiqueta no campo de busca.
 
+## Chamados (quadro Kanban)
+
+Menu **Atendimento → Chamados**. O número ao lado do menu mostra quantos chamados estão em "Novo".
+
+- **Abrir:** *Novo chamado*. Informe o assunto e, se souber, o solicitante (o setor vem dele) ou o equipamento: digite o patrimônio/série ou leia a etiqueta com o leitor ou a câmera. Na página do equipamento há o botão *Abrir chamado*, que já preenche o código.
+- **Mover:** arraste o cartão para outra coluna. No celular ou pelo teclado, use os três pontinhos do cartão → *Mover para*. Ao colocar em **Em atendimento**, quem moveu vira o responsável se o chamado ainda não tinha um.
+- **Aguardando** pede o motivo (peça, retorno do usuário, fornecedor) e **Resolvido** pede a solução aplicada. O motivo aparece no cartão.
+- **Cancelar** e **reabrir:** pela página do chamado (*Mover para*). Cancelar pede o motivo. Um chamado resolvido pode voltar para "Em atendimento"; a solução anterior fica registrada no histórico.
+- **Histórico:** cada mudança, troca de responsável, edição e comentário fica na linha do tempo do chamado e não pode ser apagada.
+- **Filtros:** *Meus chamados*, *Sem responsável*, setor, prioridade e busca. A coluna Resolvido mostra os últimos 7 dias (link para 30); a **Lista completa** traz todos, inclusive cancelados.
+- O quadro se atualiza sozinho a cada 2 minutos. O perfil **Consulta** vê o quadro, mas não abre nem move chamados.
+
 ## Termos
 
 1. Ao registrar uma saída, transferência etc., deixe marcado **"Gerar o termo em PDF ao registrar"**. A operação abre com o termo pronto; clique em **Imprimir**.

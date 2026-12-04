@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Chamados — lista{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Chamados — lista</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'helpdesk:board' %}"><i class="bi bi-kanban"></i> Quadro</a>
+    {% if "tickets.operate" in caps %}<a class="btn btn-primary" href="{% url 'helpdesk:create' %}"><i class="bi bi-plus-lg"></i> Novo chamado</a>{% endif %}
+  </div>
+</div>
+<ul class="nav nav-pills mb-3 flex-wrap">
+  <li class="nav-item"><a class="nav-link {% if not status %}active{% endif %}" href="?">Todos</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'abertos' %}active{% endif %}" href="?situacao=abertos">Abertos</a></li>
+  {% for v, l in statuses %}<li class="nav-item"><a class="nav-link {% if status == v %}active{% endif %}" href="?situacao={{ v }}">{{ l }}{% for k, n in counts.items %}{% if k == v %} <span class="badge text-bg-light">{{ n }}</span>{% endif %}{% endfor %}</a></li>{% endfor %}
+</ul>
+{% include "helpdesk/_filters.html" %}
+<div class="table-responsive">
+<table class="table table-app table-hover border rounded mb-0">
+  <thead><tr><th>Nº</th><th>Assunto</th><th>Situação</th><th>Prioridade</th><th class="d-none d-md-table-cell">Setor</th><th class="d-none d-lg-table-cell">Responsável</th><th class="d-none d-md-table-cell">Aberto em</th></tr></thead>
+  <tbody>
+  {% for t in page %}
+    <tr>
+      <td class="text-nowrap"><a href="{% url 'helpdesk:detail' t.pk %}">{{ t.number }}</a></td>
+      <td>{{ t.title }}</td>
+      <td><span class="badge ticket-status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+      <td><span class="badge prio-badge-{{ t.priority }}">{{ t.get_priority_display }}</span></td>
+      <td class="d-none d-md-table-cell">{{ t.sector.acronym|default:t.sector.name }}</td>
+      <td class="d-none d-lg-table-cell">{{ t.assignee.full_name|default:"—" }}</td>
+      <td class="d-none d-md-table-cell text-nowrap">{{ t.created_at|date:"d/m/Y H:i" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7" class="text-center text-secondary py-4">Nenhum chamado encontrado.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% include "components/pagination.html" %}
+{% endblock %}

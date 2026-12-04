@@ -4,7 +4,7 @@ Sistema web de gestão de patrimônio e estoque de TI: equipamentos identificado
 
 Desenvolvido para a Subsecretaria de Tecnologia da Informação e Modernização Administrativa (SUBTIMA) da Prefeitura Municipal de Duque de Caxias. Roda inteiramente na rede interna, em Docker, apenas com software livre.
 
-## Situação atual: versão 1.0.0-rc.1 (Fase 6: homologação)
+## Situação atual: versão 1.1.0 (chamados com quadro Kanban)
 
 | Módulo | Situação |
 |---|---|
@@ -21,6 +21,7 @@ Desenvolvido para a Subsecretaria de Tecnologia da Informação e Modernização
 | Alertas de estoque mínimo (registro, sem duplicatas, encerramento automático) e página de materiais críticos | pronto |
 | 11 relatórios com filtros e exportação em PDF (A4) e CSV | pronto |
 | Termos em PDF a partir dos modelos institucionais, gerados automaticamente na operação | pronto (Transferência e Recebimento de Resmas) |
+| Chamados da equipe de TI: quadro Kanban (arrastar e soltar), responsável, prioridade, histórico imutável, vínculo com equipamento | pronto |
 | Importação de equipamentos por planilha (CSV/XLSX) com prévia e gravação tudo-ou-nada | pronto |
 | Revisão de segurança, verificação de implantação e teste de persistência | pronto |
 | Termo de Responsabilidade (saída/empréstimo/devolução de equipamento) | aguardando o modelo oficial do órgão |
@@ -76,7 +77,7 @@ Material recebido do órgão (etiquetas, modelos de termo, toners): [docs/refere
 | `TLS_CERT` / `CERTS_PATH` | | `internal` / — | Certificado gerado pelo sistema ou o do órgão |
 | `HTTP_PORT` / `HTTPS_PORT` / `APP_BIND` | | `80` / `443` / `0.0.0.0` | Portas do proxy; `APP_BIND=127.0.0.1` fecha a porta 8000 |
 | `FORWARDED_ALLOW_IPS` | com proxy | `127.0.0.1` | IP do proxy reverso confiável |
-| `APP_VERSION` / `APP_PORT` | | `1.0.0-rc.1` / `8000` | Tag da imagem e porta publicada |
+| `APP_VERSION` / `APP_PORT` | | `1.1.0` / `8000` | Tag da imagem e porta publicada |
 | `ORG_NAME` / `ORG_UNIT_NAME` | | genéricos | Nome do órgão e da unidade (tela e documentos) |
 | `TIME_ZONE` | | `America/Sao_Paulo` | Fuso horário |
 | `DOC_CITY` | | `Duque de Caxias` | Cidade na data por extenso dos termos |

@@ -1,0 +1,25 @@
+<article class="kanban-card prio-{{ t.priority }}" data-ticket="{{ t.pk }}" data-move-url="{% url 'helpdesk:move' t.pk %}"{% if can_operate %} draggable="true"{% endif %} aria-label="{{ t.number }}: {{ t.title }}">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <a class="kanban-title" href="{% url 'helpdesk:detail' t.pk %}">{{ t.title }}</a>
+    {% if can_operate %}
+    <div class="dropdown">
+      <button class="btn btn-sm btn-link text-secondary p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Mover para"><i class="bi bi-three-dots-vertical"></i><span class="visually-hidden">Mover {{ t.number }}</span></button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><h6 class="dropdown-header">Mover para</h6></li>
+        {% for c in columns %}{% if c.status != t.status %}<li><button class="dropdown-item" type="button" data-move-to="{{ c.status }}">{{ c.label }}</button></li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  <div class="kanban-meta">
+    <span class="text-secondary">{{ t.number }}</span>
+    <span class="badge prio-badge-{{ t.priority }}">{{ t.get_priority_display }}</span>
+    <span title="{{ t.sector.name }}">{{ t.sector.acronym|default:t.sector.name|truncatechars:18 }}</span>
+  </div>
+  {% if t.equipment %}<div class="kanban-meta"><span><i class="bi bi-pc-display"></i> {{ t.equipment.asset_tag|default:t.equipment.serial_number|default:t.equipment.name }}</span></div>{% endif %}
+  {% if t.status == "aguardando" and t.waiting_reason %}<div class="kanban-meta text-warning-emphasis"><span><i class="bi bi-hourglass-split"></i> {{ t.waiting_reason|truncatechars:60 }}</span></div>{% endif %}
+  <div class="kanban-foot">
+    <span data-role="assignee">{% if t.assignee %}<i class="bi bi-person-fill"></i> {{ t.assignee.full_name|truncatechars:22 }}{% else %}<span class="text-secondary">sem responsável</span>{% endif %}</span>
+    <span class="text-secondary" title="Aberto em {{ t.created_at|date:'d/m/Y H:i' }}">{% if t.status == "resolvido" %}<i class="bi bi-check2"></i> {{ t.resolved_at|date:"d/m" }}{% else %}{{ t.age_label }}{% endif %}</span>
+  </div>
+</article>
