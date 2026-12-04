@@ -27,6 +27,8 @@ class Capability(StrEnum):
     EQUIPMENT_WRITE_OFF = "equipment.write_off"  # baixa definitiva de equipamento
     OPERATION_REVERSE = "operation.reverse"  # estorno de operação
     TEMPLATES_MANAGE = "templates.manage"  # modelos de termo e imagens dos documentos
+    TICKETS_VIEW = "tickets.view"  # consultar o quadro e os chamados
+    TICKETS_OPERATE = "tickets.operate"  # abrir, atender, mover e comentar chamados
 
 
 ROLE_CAPABILITIES: dict[str, frozenset[Capability]] = {
@@ -38,9 +40,11 @@ ROLE_CAPABILITIES: dict[str, frozenset[Capability]] = {
             Capability.INVENTORY_VIEW,
             Capability.CATALOG_MANAGE,
             Capability.INVENTORY_OPERATE,
+            Capability.TICKETS_VIEW,
+            Capability.TICKETS_OPERATE,
         }
     ),
-    Role.VIEWER: frozenset({Capability.ORG_VIEW, Capability.INVENTORY_VIEW}),
+    Role.VIEWER: frozenset({Capability.ORG_VIEW, Capability.INVENTORY_VIEW, Capability.TICKETS_VIEW}),
 }
 
 

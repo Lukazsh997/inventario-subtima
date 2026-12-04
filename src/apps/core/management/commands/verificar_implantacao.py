@@ -32,9 +32,16 @@ COUNTED = [
     ("operacoes", "inventory_stockoperation"),
     ("movimentos", "inventory_stockmovement"),
     ("termos", "documents_generateddocument"),
+    ("chamados", "helpdesk_ticket"),
     ("auditoria", "audit_auditlog"),
 ]
-APPEND_ONLY = ["audit_auditlog", "inventory_stockoperation", "inventory_stockmovement", "inventory_operationaccessory"]
+APPEND_ONLY = [
+    "audit_auditlog",
+    "inventory_stockoperation",
+    "inventory_stockmovement",
+    "inventory_operationaccessory",
+    "helpdesk_ticketevent",
+]
 MARKER = ".marcador-persistencia"
 
 

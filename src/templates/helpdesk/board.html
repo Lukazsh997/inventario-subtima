@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Chamados{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Chamados</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'helpdesk:list' %}"><i class="bi bi-list-ul"></i> Lista completa</a>
+    {% if can_operate %}<a class="btn btn-primary" href="{% url 'helpdesk:create' %}"><i class="bi bi-plus-lg"></i> Novo chamado</a>{% endif %}
+  </div>
+</div>
+{% include "helpdesk/_filters.html" %}
+{% if can_operate %}<p class="small text-secondary mb-2 d-none d-lg-block">Arraste os cartões entre as colunas. Em "Aguardando" e "Resolvido" o sistema pede o motivo ou a solução.</p>{% endif %}
+<div class="kanban" id="kanban" data-csrf="{{ csrf_token }}">
+  {% for c in columns %}
+  <section class="kanban-col" data-status="{{ c.status }}" data-label="{{ c.label }}" data-note="{{ c.note }}" aria-label="{{ c.label }}">
+    <header class="kanban-col-head kanban-head-{{ c.status }}">
+      <span>{{ c.label }}</span>
+      <span class="badge rounded-pill text-bg-light" data-role="count">{{ c.tickets|length }}</span>
+    </header>
+    <div class="kanban-list" data-role="list">
+      {% for t in c.tickets %}{% include "helpdesk/_card.html" %}{% endfor %}
+      <p class="kanban-empty"{% if c.tickets %} hidden{% endif %}>Nenhum chamado.</p>
+    </div>
+    {% if c.status == "resolvido" %}
+    <footer class="kanban-col-foot small text-secondary">
+      Últimos {{ days }} dias ·
+      {% if days == 7 %}<a href="?{% for k, v in f.items %}{% if v %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}resolvidos=30">ver 30 dias</a>{% else %}<a href="?{% for k, v in f.items %}{% if v %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}resolvidos=7">ver 7 dias</a>{% endif %}
+    </footer>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<div class="modal fade" id="moveModal" tabindex="-1" aria-labelledby="moveModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <form id="moveForm">
+      <div class="modal-header"><h2 class="modal-title h5" id="moveModalTitle">Mover chamado</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="moveNote" id="moveNoteLabel">Observação</label>
+        <textarea class="form-control" id="moveNote" rows="4" required></textarea>
+        <div class="invalid-feedback d-block d-none" id="moveError"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Confirmar</button></div>
+    </form>
+  </div></div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="kanbanToast" class="toast text-bg-danger" role="alert" aria-live="assertive"><div class="toast-body" id="kanbanToastBody"></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/kanban.js' %}"></script>{% endblock %}

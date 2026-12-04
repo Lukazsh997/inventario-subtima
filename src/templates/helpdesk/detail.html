@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ ticket.number }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="small text-secondary"><a href="{% url 'helpdesk:board' %}">Chamados</a> · {{ ticket.number }}</div>
+    <h1>{{ ticket.title }}</h1>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span class="badge ticket-status-{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+      <span class="badge prio-badge-{{ ticket.priority }}">Prioridade {{ ticket.get_priority_display|lower }}</span>
+      <span class="small text-secondary">{{ ticket.get_category_display }} · aberto {{ ticket.age_label }}</span>
+    </div>
+  </div>
+  {% if can_operate %}<a class="btn btn-outline-primary" href="{% url 'helpdesk:update' ticket.pk %}"><i class="bi bi-pencil"></i> Editar</a>{% endif %}
+</div>
+<div class="row g-3">
+  <div class="col-12 col-xl-8">
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h6 text-uppercase text-secondary">Descrição</h2>
+      <p class="mb-0" style="white-space: pre-line">{{ ticket.description|default:"Sem descrição." }}</p>
+      {% if ticket.status == "aguardando" and ticket.waiting_reason %}<div class="alert alert-warning mt-3 mb-0"><i class="bi bi-hourglass-split"></i> Aguardando: {{ ticket.waiting_reason }}</div>{% endif %}
+      {% if ticket.resolution %}<div class="alert alert-success mt-3 mb-0" style="white-space: pre-line"><strong>Solução{% if ticket.status != "resolvido" %} (anterior){% endif %}:</strong> {{ ticket.resolution }}</div>{% endif %}
+    </div></div>
+    <div class="card" id="historico"><div class="card-body">
+      <h2 class="h6 text-uppercase text-secondary">Histórico</h2>
+      <ol class="list-unstyled ticket-timeline mb-3">
+        {% for e in events %}
+        <li>
+          <div class="small text-secondary">{{ e.created_at|date:"d/m/Y H:i" }} · {{ e.user.full_name|default:e.user.username }}</div>
+          <div>{% if e.kind == "situacao" %}<strong>{{ e.get_from_status_display }} → {{ e.get_to_status_display }}</strong>{% elif e.kind == "criado" %}<strong>Chamado aberto</strong>{% elif e.kind == "comentario" %}<strong>Comentário</strong>{% else %}<strong>{{ e.get_kind_display }}</strong>{% endif %}</div>
+          {% if e.text and e.kind != "criado" %}<div style="white-space: pre-line">{{ e.text }}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% if can_operate %}
+      <form method="post" action="{% url 'helpdesk:comment' ticket.pk %}">
+        {% csrf_token %}
+        <label class="form-label" for="comment-text">Adicionar comentário</label>
+        <textarea class="form-control mb-2" id="comment-text" name="texto" rows="3" required placeholder="O que foi feito, contato com o usuário, peça pedida…"></textarea>
+        <button class="btn btn-outline-primary btn-sm" type="submit">Comentar</button>
+      </form>
+      {% endif %}
+    </div></div>
+  </div>
+  <div class="col-12 col-xl-4">
+    {% if can_operate %}
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h6 text-uppercase text-secondary">Mover para</h2>
+      {% for s in next_statuses %}
+        {% if s.note %}
+        <details class="mb-2">
+          <summary class="btn btn-sm btn-outline-secondary">{{ s.label }}</summary>
+          <form method="post" action="{% url 'helpdesk:move' ticket.pk %}" class="mt-2">
+            {% csrf_token %}<input type="hidden" name="status" value="{{ s.status }}">
+            <label class="form-label small" for="note-{{ s.status }}">{{ s.note }}</label>
+            <textarea class="form-control mb-2" id="note-{{ s.status }}" name="nota" rows="3" required></textarea>
+            <button class="btn btn-sm {% if s.status == 'cancelado' %}btn-danger{% else %}btn-primary{% endif %}" type="submit">Confirmar</button>
+          </form>
+        </details>
+        {% else %}
+        <form method="post" action="{% url 'helpdesk:move' ticket.pk %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="{{ s.status }}"><button class="btn btn-sm btn-outline-secondary mb-2" type="submit">{{ s.label }}</button></form>
+        {% endif %}
+      {% endfor %}
+    </div></div>
+    {% endif %}
+    <div class="card"><div class="card-body">
+      <dl class="mb-0 ticket-dl">
+        <dt>Responsável</dt>
+        <dd>
+          {% if can_operate %}
+          <form method="post" action="{% url 'helpdesk:assign' ticket.pk %}" class="d-flex gap-2">
+            {% csrf_token %}
+            <select class="form-select form-select-sm" name="responsavel" aria-label="Responsável">
+              <option value="">— ninguém —</option>
+              {% for u in technicians %}<option value="{{ u.pk }}" {% if u.pk == ticket.assignee_id %}selected{% endif %}>{{ u.full_name }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-sm btn-outline-primary" type="submit">Salvar</button>
+          </form>
+          {% if ticket.assignee_id != request.user.pk %}<form method="post" action="{% url 'helpdesk:assign' ticket.pk %}" class="mt-1">{% csrf_token %}<input type="hidden" name="responsavel" value="eu"><button class="btn btn-link btn-sm p-0" type="submit">Assumir este chamado</button></form>{% endif %}
+          {% else %}{{ ticket.assignee.full_name|default:"—" }}{% endif %}
+        </dd>
+        <dt>Setor</dt><dd><a href="{% url 'organization:sector_detail' ticket.sector_id %}">{{ ticket.sector }}</a></dd>
+        <dt>Solicitante</dt><dd>{{ ticket.requester.full_name|default:"—" }}{% if ticket.requester.phone %}<br><span class="small text-secondary">{{ ticket.requester.phone }}</span>{% endif %}{% if ticket.requester_contact %}<br><span class="small text-secondary">{{ ticket.requester_contact }}</span>{% endif %}</dd>
+        <dt>Equipamento</dt>
+        <dd>{% if ticket.equipment %}<a href="{% url 'catalog:equipment_detail' ticket.equipment_id %}">{{ ticket.equipment }}</a>{% if other_open %}<div class="small text-warning-emphasis mt-1">Outros chamados abertos deste equipamento: {% for o in other_open %}<a href="{% url 'helpdesk:detail' o.pk %}">{{ o.number }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}{% else %}—{% endif %}</dd>
+        <dt>Aberto por</dt><dd>{{ ticket.opened_by.full_name }} em {{ ticket.created_at|date:"d/m/Y H:i" }}</dd>
+        {% if ticket.started_at %}<dt>Início do atendimento</dt><dd>{{ ticket.started_at|date:"d/m/Y H:i" }}</dd>{% endif %}
+        {% if ticket.resolved_at %}<dt>Resolvido em</dt><dd>{{ ticket.resolved_at|date:"d/m/Y H:i" }}</dd>{% endif %}
+      </dl>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

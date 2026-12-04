@@ -2,7 +2,7 @@
 
 PostgreSQL 17. O esquema é versionado por migrações do Django (`src/apps/*/migrations`) e nunca é alterado manualmente.
 
-## Tabelas (versão 1.0.0-rc.1)
+## Tabelas (versão 1.1.0)
 
 | Tabela | Conteúdo | Regras no banco |
 |---|---|---|
@@ -23,7 +23,9 @@ PostgreSQL 17. O esquema é versionado por migrações do Django (`src/apps/*/mi
 | `documents_documentasset` | Brasão e logotipo usados nos termos (imagem no banco) | Chave única |
 | `documents_generateddocument` | Termos emitidos: número `TR-AAAA-NNNNNN`, operação, versão do modelo, **PDF (bytes)**, SHA-256, dados preenchidos, situação, impressões, substitui | Número único |
 | `documents_documentstatuschange` | Histórico de situação de cada termo (de, para, quem, quando, observação) | — |
-| `core_numbersequence` | Contador anual dos números de operação | Incremento atômico (`INSERT … ON CONFLICT`) |
+| `helpdesk_ticket` | Chamados: número `CH-AAAA-NNNNNN`, assunto, descrição, categoria, prioridade, situação (novo, em atendimento, aguardando, resolvido, cancelado), setor, solicitante, equipamento, responsável, aberto por, motivo da espera, solução, datas de início e resolução | Número único; setor, solicitante e equipamento com `PROTECT` |
+| `helpdesk_ticketevent` | Linha do tempo de cada chamado: abertura, mudanças de situação (de/para), responsável, edições e comentários | **Imutável** (gatilhos rejeitam UPDATE/DELETE) |
+| `core_numbersequence` | Contador anual dos números de operação, termos e chamados | Incremento atômico (`INSERT … ON CONFLICT`) |
 | `audit_auditlog` | Auditoria: data, usuário, ação, entidade, resumo, alterações (JSON de/para), IP | **Somente inserção**: gatilhos rejeitam `UPDATE` e `DELETE` |
 
 As tabelas `auth_*`, `django_*` e `django_session` são internas do framework.

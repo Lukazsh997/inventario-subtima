@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-04
+
+### Adicionado
+- Módulo de **Chamados** (menu Atendimento) para o tracking dos atendimentos da equipe de TI:
+  - quadro Kanban com as colunas Novo, Em atendimento, Aguardando e Resolvido; arrastar e soltar no computador e menu "Mover para" no celular e pelo teclado;
+  - número `CH-AAAA-NNNNNN`, assunto, descrição, categoria, prioridade (baixa a urgente, cor no cartão), setor, solicitante, contato, equipamento (por código ou leitura da etiqueta) e responsável;
+  - "Aguardando" exige o motivo e "Resolvido" exige a solução; cancelamento com motivo; reabertura;
+  - quem coloca em atendimento um chamado sem responsável vira o responsável;
+  - linha do tempo imutável (gatilhos no banco) com mudanças, responsável, edições e comentários, além da auditoria geral;
+  - filtros (meus, sem responsável, setor, prioridade, busca), lista completa com todas as situações e contador de chamados novos no menu;
+  - chamados do equipamento na página do equipamento, com botão "Abrir chamado".
+- Permissões `tickets.view` (todos os perfis) e `tickets.operate` (Administrador e Técnico de TI).
+- `verificar_implantacao` confere também os gatilhos do histórico de chamados.
+
 ## [1.0.0-rc.1] - 2026-11-12
 
 Fase 6 (testes, segurança e homologação). Candidata à versão 1.0.

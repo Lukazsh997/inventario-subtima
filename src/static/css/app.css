@@ -73,3 +73,41 @@
 [x-cloak] { display: none !important; }
 
 .chart-box { position: relative; width: 100%; }
+
+/* --- Chamados: quadro Kanban ---------------------------------------------------------- */
+.kanban { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: .75rem; overflow-x: auto; padding-bottom: .5rem; }
+.kanban-col { background: #f1f3f5; border-radius: .5rem; display: flex; flex-direction: column; min-height: 320px; border: 2px solid transparent; }
+.kanban-col.is-over { border-color: #0d6efd; background: #e7f1ff; }
+.kanban-col-head { display: flex; justify-content: space-between; align-items: center; padding: .6rem .75rem; font-weight: 600; border-top: 4px solid #adb5bd; border-radius: .5rem .5rem 0 0; }
+.kanban-head-novo { border-top-color: #0d6efd; }
+.kanban-head-atendimento { border-top-color: #6f42c1; }
+.kanban-head-aguardando { border-top-color: #fd7e14; }
+.kanban-head-resolvido { border-top-color: #198754; }
+.kanban-list { flex: 1; padding: 0 .5rem .5rem; display: flex; flex-direction: column; gap: .5rem; }
+.kanban-col-foot { padding: .4rem .75rem .6rem; }
+.kanban-empty { color: #868e96; font-size: .875rem; text-align: center; margin: 1rem 0; }
+.kanban-card { background: #fff; border: 1px solid #dee2e6; border-left: 4px solid #adb5bd; border-radius: .4rem; padding: .55rem .65rem; font-size: .875rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.kanban-card[draggable="true"] { cursor: grab; }
+.kanban-card.is-dragging { opacity: .5; }
+.kanban-card.is-saving { opacity: .6; pointer-events: none; }
+.kanban-card.prio-1 { border-left-color: #adb5bd; }
+.kanban-card.prio-2 { border-left-color: #0d6efd; }
+.kanban-card.prio-3 { border-left-color: #fd7e14; }
+.kanban-card.prio-4 { border-left-color: #dc3545; }
+.kanban-title { font-weight: 600; color: inherit; text-decoration: none; display: block; line-height: 1.25; }
+.kanban-title:hover { text-decoration: underline; }
+.kanban-meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .35rem; font-size: .8rem; }
+.kanban-foot { display: flex; justify-content: space-between; gap: .5rem; margin-top: .45rem; font-size: .8rem; }
+.prio-badge-1 { background: #e9ecef; color: #495057; }
+.prio-badge-2 { background: #cfe2ff; color: #084298; }
+.prio-badge-3 { background: #ffe5d0; color: #8a3d00; }
+.prio-badge-4 { background: #dc3545; color: #fff; }
+.ticket-status-novo { background: #0d6efd; }
+.ticket-status-atendimento { background: #6f42c1; }
+.ticket-status-aguardando { background: #fd7e14; }
+.ticket-status-resolvido { background: #198754; }
+.ticket-status-cancelado { background: #6c757d; }
+.ticket-timeline li { border-left: 2px solid #dee2e6; padding: 0 0 .75rem .75rem; }
+.ticket-dl dt { font-size: .8rem; color: #6c757d; font-weight: 500; margin-top: .6rem; }
+.ticket-dl dt:first-child { margin-top: 0; }
+@media (max-width: 991.98px) { .kanban { grid-template-columns: repeat(4, 82vw); scroll-snap-type: x mandatory; } .kanban-col { scroll-snap-align: start; } }
