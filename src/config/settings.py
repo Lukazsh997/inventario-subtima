@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.reports",
     "apps.documents",
     "apps.helpdesk",
+    "apps.tasks",
 ]
 
 MIDDLEWARE = [

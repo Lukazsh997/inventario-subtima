@@ -1,0 +1,20 @@
+<article class="kanban-card task-card prio-{{ t.priority }}" data-ticket="{{ t.pk }}" data-move-url="{% url 'tasks:move' t.pk %}" draggable="true" aria-label="{{ t.title }}">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <a class="kanban-title" href="{% url 'tasks:detail' t.pk %}">{{ t.title }}</a>
+    <div class="dropdown">
+      <button class="btn btn-sm btn-link text-secondary p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Mover para"><i class="bi bi-three-dots-vertical"></i><span class="visually-hidden">Mover</span></button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><h6 class="dropdown-header">Mover para</h6></li>
+        {% for c in columns %}<li{% if c.status == t.status %} hidden{% endif %}><button class="dropdown-item" type="button" data-move-to="{{ c.status }}">{{ c.label }}</button></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="kanban-meta">
+    <span class="badge pr-{{ t.priority }}">{{ t.get_priority_display }}</span>
+    {% if t.topic %}<span class="text-secondary">{{ t.topic|truncatechars:24 }}</span>{% endif %}
+  </div>
+  <div class="kanban-foot">
+    <span data-role="assignee">{% if show_owner %}<i class="bi bi-person-fill"></i> {{ t.owner.full_name|truncatechars:22 }}{% endif %}</span>
+    <span class="dl-{{ t.deadline_state }} task-due">{% if t.due_date %}<i class="bi bi-calendar-event"></i> {{ t.due_date|date:"d/m" }}{% endif %}{% if t.n_files %} <i class="bi bi-paperclip"></i>{{ t.n_files }}{% endif %}</span>
+  </div>
+</article>

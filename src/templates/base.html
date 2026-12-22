@@ -32,6 +32,11 @@
       </div>
       <ul class="nav flex-column px-2 flex-grow-1">
         <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'core:home' %}"><i class="bi bi-speedometer2"></i> Painel</a></li>
+        {% if "tasks.own" in caps %}
+        <li class="app-nav-section">Tarefas</li>
+        <li class="nav-item"><a class="nav-link {% if '/tarefas' in request.path and '/tarefas/equipe' not in request.path %}active{% endif %}" href="{% url 'tasks:list' %}"><i class="bi bi-check2-square"></i> Minhas tarefas{% if my_due_tasks %} <span class="badge rounded-pill text-bg-danger ms-auto" aria-label="{{ my_due_tasks }} tarefas atrasadas ou para hoje">{{ my_due_tasks }}</span>{% endif %}</a></li>
+        {% if "tasks.all" in caps %}<li class="nav-item"><a class="nav-link {% active_if '/tarefas/equipe' %}" href="{% url 'tasks:team' %}"><i class="bi bi-people"></i> Tarefas da equipe</a></li>{% endif %}
+        {% endif %}
         {% if "tickets.view" in caps %}
         <li class="app-nav-section">Atendimento</li>
         <li class="nav-item"><a class="nav-link {% active_if '/chamados' %}" href="{% url 'helpdesk:board' %}"><i class="bi bi-kanban"></i> Chamados{% if new_tickets %} <span class="badge rounded-pill text-bg-primary ms-auto" aria-label="{{ new_tickets }} chamados novos">{{ new_tickets }}</span>{% endif %}</a></li>

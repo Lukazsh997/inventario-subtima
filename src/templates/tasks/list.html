@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Tarefas{% endblock %}
+{% block content %}
+{% with view="list" %}{% include "tasks/_toolbar.html" %}{% endwith %}
+<div id="task-table" data-csrf="{{ csrf_token }}" data-agrupar="{{ f.agrupar }}" data-show-owner="{% if show_owner %}1{% else %}0{% endif %}">
+{% for g in groups %}
+<section class="task-group task-group-{{ f.agrupar }}-{{ g.key|slugify|default:'vazio' }} mb-4" data-group-key="{{ g.key }}">
+  <header class="task-group-head">
+    <button class="btn btn-link p-0 task-group-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#grp-{{ forloop.counter }}" aria-expanded="{% if g.key == 'concluida' or g.key == 'concluido' %}false{% else %}true{% endif %}">
+      <i class="bi bi-chevron-down"></i> <span class="task-group-title">{{ g.label }}</span>
+    </button>
+    <span class="small text-secondary">{{ g.tasks|length }} tarefa{{ g.tasks|length|pluralize }}</span>
+  </header>
+  <div class="collapse{% if g.key != 'concluida' and g.key != 'concluido' %} show{% endif %}" id="grp-{{ forloop.counter }}">
+    <div class="table-responsive">
+    <table class="table task-table mb-0">
+      <colgroup><col>{% if show_owner %}<col class="tc-owner">{% endif %}<col class="tc-pill"><col class="tc-pill"><col class="tc-date"><col class="tc-topic"><col class="tc-upd"></colgroup>
+      {% if g.tasks %}<thead><tr><th>Tarefa</th>{% if show_owner %}<th>Responsável</th>{% endif %}<th class="text-center">Status</th><th class="text-center">Prioridade</th><th>Prazo</th><th class="d-none d-lg-table-cell">Projeto</th><th class="d-none d-xl-table-cell">Atualizada</th></tr></thead>{% endif %}
+      <tbody>
+        {% for t in g.tasks %}{% include "tasks/_row.html" %}{% endfor %}
+        {% if f.arquivadas != "1" and g.key != "concluida" and g.key != "concluido" and g.key != "atrasada" %}
+        <tr class="task-add-row"><td colspan="{% if show_owner %}7{% else %}6{% endif %}">
+          <form method="post" action="{% url 'tasks:create' %}" class="d-flex gap-2">
+            {% csrf_token %}<input type="hidden" name="rapida" value="1"><input type="hidden" name="voltar" value="{{ request.get_full_path }}">
+            {% if selected_user %}<input type="hidden" name="owner" value="{{ selected_user.pk }}">{% endif %}
+            {% if f.agrupar == "prazo" and g.key == "hoje" %}<input type="hidden" name="due_date" value="{{ today|date:'Y-m-d' }}">{% endif %}
+            {% if f.agrupar == "projeto" and g.key %}<input type="hidden" name="topic" value="{{ g.key }}">{% endif %}
+            {% if f.agrupar == "responsavel" %}<input type="hidden" name="owner" value="{{ g.key }}">{% endif %}
+            <input class="form-control form-control-sm" name="title" maxlength="200" required placeholder="+ Adicionar tarefa{% if f.agrupar == 'prazo' and g.key == 'hoje' %} para hoje{% endif %}" aria-label="Nova tarefa em {{ g.label }}">
+            <button class="btn btn-sm btn-outline-primary" type="submit">Adicionar</button>
+          </form>
+        </td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+    </div>
+    {% if g.summary %}
+    <div class="task-battery" title="Distribuição por status">
+      {% for s in g.summary %}<span class="st-{{ s.status }}" style="width: {{ s.pct|stringformat:'.1f' }}%" title="{{ s.label }}: {{ s.n }}"></span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% empty %}
+<p class="text-secondary">Nenhuma tarefa encontrada.</p>
+{% endfor %}
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="taskToast" class="toast text-bg-danger" role="alert" aria-live="assertive"><div class="toast-body" id="taskToastBody"></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/tasks.js' %}"></script>{% endblock %}

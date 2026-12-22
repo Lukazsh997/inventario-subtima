@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="small text-secondary"><a href="{% url 'tasks:list' %}{% if task.owner_id != request.user.pk %}?usuario={{ task.owner_id }}{% endif %}">Tarefas{% if task.owner_id != request.user.pk %} de {{ task.owner.full_name }}{% endif %}</a></div>
+    <h1>{{ task.title }}</h1>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span class="task-pill task-pill-static st-{{ task.status }}">{{ task.get_status_display }}</span>
+      <span class="task-pill task-pill-static pr-{{ task.priority }}">{{ task.get_priority_display }}</span>
+      {% if task.due_date %}<span class="small dl-{{ task.deadline_state }} task-due"><i class="bi bi-calendar-event"></i> {{ task.due_date|date:"d/m/Y" }}</span>{% endif %}
+      {% if task.archived %}<span class="badge text-bg-secondary">arquivada</span>{% endif %}
+    </div>
+  </div>
+  <form method="post" action="{% url 'tasks:archive' task.pk %}" {% if not task.archived %}data-confirm="Arquivar esta tarefa? Ela sai da sua lista, mas continua no histórico e pode ser desarquivada."{% endif %}>
+    {% csrf_token %}<input type="hidden" name="arquivar" value="{% if task.archived %}0{% else %}1{% endif %}">
+    <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-archive"></i> {% if task.archived %}Desarquivar{% else %}Arquivar{% endif %}</button>
+  </form>
+</div>
+<div class="row g-3">
+  <div class="col-12 col-xl-7">
+    <form method="post" novalidate class="card mb-3"><div class="card-body">
+      {% csrf_token %}
+      {% include "tasks/_fields.html" %}
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="small text-secondary">Criada por {{ task.created_by.full_name }} em {{ task.created_at|date:"d/m/Y H:i" }}{% if task.completed_at %} · concluída em {{ task.completed_at|date:"d/m/Y H:i" }}{% endif %}</span>
+        <button class="btn btn-primary" type="submit">Salvar</button>
+      </div>
+    </div></form>
+
+    <div class="card" id="anexos"><div class="card-body">
+      <h2 class="h6 text-uppercase text-secondary">Arquivos e fotos</h2>
+      <form method="post" action="{% url 'tasks:upload' task.pk %}" enctype="multipart/form-data" class="task-drop mb-3" id="task-drop">
+        {% csrf_token %}
+        <i class="bi bi-cloud-arrow-up fs-3 text-secondary"></i>
+        <div>Arraste arquivos aqui ou <label for="task-files" class="link-primary" role="button">escolha no computador</label>. No celular, dá para tirar a foto na hora.</div>
+        <input class="visually-hidden" type="file" id="task-files" name="arquivos" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.rtf,.zip,.7z,.rar,.eml,.msg,.heic">
+        <div class="small text-secondary">Até {{ max_mb }} MB por arquivo, 10 por vez.</div>
+        <button class="btn btn-sm btn-primary mt-2 d-none" type="submit" id="task-upload-btn">Enviar</button>
+      </form>
+      {% if images %}
+      <div class="task-gallery mb-3">
+        {% for a in images %}
+        <figure>
+          <a href="{% url 'tasks:download' a.pk %}" target="_blank" rel="noopener"><img src="{% url 'tasks:download' a.pk %}" alt="{{ a.original_name }}" loading="lazy"></a>
+          <figcaption class="small text-truncate" title="{{ a.original_name }}">{{ a.original_name }}</figcaption>
+          <form method="post" action="{% url 'tasks:attachment_delete' a.pk %}" data-confirm="Remover {{ a.original_name }}?" data-confirm-style="danger">{% csrf_token %}<button class="btn btn-sm btn-link text-danger p-0" type="submit">remover</button></form>
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if files %}
+      <ul class="list-group">
+        {% for a in files %}
+        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+          <span class="text-truncate"><i class="bi bi-file-earmark"></i> <a href="{% url 'tasks:download' a.pk %}">{{ a.original_name }}</a> <span class="small text-secondary">{{ a.size|filesizeformat }} · {{ a.uploaded_by.full_name }} · {{ a.created_at|date:"d/m/Y" }}</span></span>
+          <form method="post" action="{% url 'tasks:attachment_delete' a.pk %}" data-confirm="Remover {{ a.original_name }}?" data-confirm-style="danger">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit" title="Remover"><i class="bi bi-trash"></i><span class="visually-hidden">Remover</span></button></form>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if not images and not files %}<p class="small text-secondary mb-0">Nenhum arquivo anexado.</p>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-12 col-xl-5">
+    <div class="card" id="atualizacoes"><div class="card-body">
+      <h2 class="h6 text-uppercase text-secondary">Atualizações</h2>
+      <form method="post" action="{% url 'tasks:comment' task.pk %}" class="mb-3">
+        {% csrf_token %}
+        <textarea class="form-control mb-2" name="texto" rows="3" required placeholder="Escreva uma atualização: o que foi feito, próximo passo, retorno de alguém…" aria-label="Nova atualização"></textarea>
+        <button class="btn btn-sm btn-primary" type="submit">Publicar atualização</button>
+      </form>
+      <ol class="list-unstyled task-feed mb-0">
+        {% for u in updates %}
+        <li class="task-feed-{{ u.kind }}">
+          <div class="small text-secondary">{{ u.user.full_name|default:u.user.username }} · {{ u.created_at|date:"d/m/Y H:i" }}{% if u.kind != "comentario" %} · {{ u.get_kind_display|lower }}{% endif %}</div>
+          <div style="white-space: pre-line">{{ u.text }}</div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div></div>
+  </div>
+</div>
+<datalist id="topic-options">{% for p in topics %}<option value="{{ p }}">{% endfor %}</datalist>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/tasks.js' %}"></script>{% endblock %}

@@ -1,0 +1,26 @@
+<tr class="task-row{% if t.is_done %} is-done{% endif %}" data-task="{{ t.pk }}" data-field-url="{% url 'tasks:field' t.pk %}" data-group="{% if f.agrupar == 'status' %}{{ t.status }}{% elif f.agrupar == 'projeto' %}{{ t.topic }}{% elif f.agrupar == 'responsavel' %}{{ t.owner_id }}{% else %}{{ t.deadline_state }}{% endif %}">
+  <td class="task-title-cell">
+    <a href="{% url 'tasks:detail' t.pk %}" class="task-title">{{ t.title }}</a>
+    <span class="task-icons">
+      {% if t.n_files %}<span title="{{ t.n_files }} anexo(s)"><i class="bi bi-paperclip"></i>{{ t.n_files }}</span>{% endif %}
+      {% if t.n_updates %}<span title="{{ t.n_updates }} atualização(ões)"><i class="bi bi-chat-left-text"></i>{{ t.n_updates }}</span>{% endif %}
+      {% if t.created_by_id != t.owner_id %}<span title="Criada por {{ t.created_by.full_name }}"><i class="bi bi-person-up"></i></span>{% endif %}
+    </span>
+  </td>
+  {% if show_owner %}
+  <td class="text-nowrap">
+    {% if sees_all %}
+    <select class="form-select form-select-sm task-inline" data-field="owner" aria-label="Responsável">
+      {% for u in users %}<option value="{{ u.pk }}" {% if u.pk == t.owner_id %}selected{% endif %}>{{ u.full_name|default:u.username }}</option>{% endfor %}
+    </select>
+    {% else %}{{ t.owner.full_name }}{% endif %}
+  </td>
+  {% endif %}
+  <td class="task-pill-cell">{% include "tasks/_pill_menu.html" with field="status" field_label="Status" label=t.get_status_display css="st-"|add:t.status options=statuses prefix="st-" %}</td>
+  <td class="task-pill-cell">{% with p=t.priority|stringformat:"d" %}{% include "tasks/_pill_menu.html" with field="priority" field_label="Prioridade" label=t.get_priority_display css="pr-"|add:p options=priorities prefix="pr-" %}{% endwith %}</td>
+  <td class="task-date-cell dl-{{ t.deadline_state }}">
+    <input type="date" class="form-control form-control-sm task-inline" data-field="due_date" value="{{ t.due_date|date:'Y-m-d' }}" aria-label="Prazo">
+  </td>
+  <td class="d-none d-lg-table-cell"><input type="text" class="form-control form-control-sm task-inline task-topic" data-field="topic" value="{{ t.topic }}" list="topic-options" maxlength="80" aria-label="Projeto" placeholder="—"></td>
+  <td class="d-none d-xl-table-cell small text-secondary text-nowrap" title="{{ t.updated_at|date:'d/m/Y H:i' }}">{{ t.updated_at|date:"d/m H:i" }}</td>
+</tr>

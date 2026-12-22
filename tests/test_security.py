@@ -93,7 +93,9 @@ def test_viewer_cannot_change_anything(client_for, viewer_user, admin_user):
     client = client_for(viewer_user)
     allowed_posts = {"contas/sair/", "contas/senha/"}  # ações sobre a própria conta
     for route, _pattern in _all_routes():
-        if route in PUBLIC or route in allowed_posts:
+        # A caixa de tarefas é pessoal: todo perfil altera as próprias tarefas
+        # (o isolamento entre usuários é testado em test_tasks.py).
+        if route in PUBLIC or route in allowed_posts or route.startswith("tarefas/"):
             continue
         response = client.post(_concrete(route))
         assert response.status_code in (403, 404, 405), (route, response.status_code)

@@ -85,6 +85,24 @@ Nenhuma operação é apagada ou editada. Para corrigir, o **administrador** abr
 - **"Materiais sem estoque"** no painel conta todos os materiais ativos com saldo 0, inclusive os que nunca tiveram entrada.
 - **Relatórios:** escolha o relatório, aplique os filtros e use **PDF** (A4, para imprimir ou arquivar) ou **CSV** (abre direto no Excel ou no LibreOffice). O relatório *Histórico individual de equipamento* aceita a leitura da etiqueta no campo de busca.
 
+## Caixa de tarefas
+
+Menu **Tarefas → Minhas tarefas**. Todo usuário com login tem a sua. O número vermelho no menu mostra as tarefas atrasadas ou com prazo para hoje.
+
+- **Tabela** (padrão): as tarefas ficam em grupos por prazo: Atrasadas, Para hoje, Próximos 7 dias, Mais adiante, Sem prazo e Concluídas (últimos 30 dias). Também dá para agrupar por status ou por projeto.
+- **Editar direto na tabela:** clique no status ou na prioridade (as células coloridas) e escolha a opção; mude o prazo e o projeto no próprio campo. Salva na hora.
+- **Adicionar rápido:** digite na linha "+ Adicionar tarefa" de um grupo e tecle Enter. No grupo "Para hoje", a tarefa já nasce com prazo de hoje.
+- **Quadro:** as mesmas tarefas em colunas por status (A fazer, Em andamento, Parado, Concluído). Arraste os cartões ou use os três pontinhos.
+- **Página da tarefa:** informações completas, **arquivos e fotos** (arraste para a área pontilhada ou escolha; no celular dá para fotografar na hora; até 15 MB por arquivo) e **atualizações** (o que foi feito, próximos passos). Toda alteração fica registrada e não pode ser apagada.
+- **Arquivar:** tira a tarefa da lista sem apagar. Marque "Arquivadas" nos filtros para vê-las.
+- **Privacidade:** cada usuário vê só as próprias tarefas e os próprios anexos.
+
+### Coordenação (administrador)
+
+- **Tarefas → Tarefas da equipe:** quanto cada pessoa tem em aberto, atrasado, para hoje, parado e concluído na semana, com a barra de status. Clique no nome para ver e editar as tarefas da pessoa.
+- No filtro de usuário das listas: *Toda a equipe* ou uma pessoa; agrupar por **Responsável** mostra a equipe toda de uma vez.
+- O administrador pode criar tarefas para qualquer pessoa (escolha o responsável) e trocar o responsável na tabela. A tarefa mostra quem a criou.
+
 ## Chamados (quadro Kanban)
 
 Menu **Atendimento → Chamados**. O número ao lado do menu mostra quantos chamados estão em "Novo".

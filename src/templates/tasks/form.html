@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Nova tarefa{% endblock %}
+{% block content %}
+<div class="page-header"><div><div class="small text-secondary"><a href="{% url 'tasks:list' %}">Tarefas</a></div><h1>Nova tarefa</h1></div></div>
+<form method="post" novalidate class="card"><div class="card-body">
+  {% csrf_token %}
+  {% include "tasks/_fields.html" %}
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button class="btn btn-primary" type="submit">Criar tarefa</button>
+    <a class="btn btn-outline-secondary" href="{% url 'tasks:list' %}">Cancelar</a>
+  </div>
+  <p class="small text-secondary mt-3 mb-0">Arquivos e fotos são anexados na página da tarefa, depois de criá-la.</p>
+</div></form>
+<datalist id="topic-options">{% for p in topics %}<option value="{{ p }}">{% endfor %}</datalist>
+{% endblock %}
