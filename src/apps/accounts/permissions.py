@@ -29,6 +29,8 @@ class Capability(StrEnum):
     TEMPLATES_MANAGE = "templates.manage"  # modelos de termo e imagens dos documentos
     TICKETS_VIEW = "tickets.view"  # consultar o quadro e os chamados
     TICKETS_OPERATE = "tickets.operate"  # abrir, atender, mover e comentar chamados
+    TASKS_OWN = "tasks.own"  # caixa de tarefas pessoal (todo usuário com login)
+    TASKS_ALL = "tasks.all"  # ver e coordenar as tarefas de todos os usuários
 
 
 ROLE_CAPABILITIES: dict[str, frozenset[Capability]] = {
@@ -42,9 +44,12 @@ ROLE_CAPABILITIES: dict[str, frozenset[Capability]] = {
             Capability.INVENTORY_OPERATE,
             Capability.TICKETS_VIEW,
             Capability.TICKETS_OPERATE,
+            Capability.TASKS_OWN,
         }
     ),
-    Role.VIEWER: frozenset({Capability.ORG_VIEW, Capability.INVENTORY_VIEW, Capability.TICKETS_VIEW}),
+    Role.VIEWER: frozenset(
+        {Capability.ORG_VIEW, Capability.INVENTORY_VIEW, Capability.TICKETS_VIEW, Capability.TASKS_OWN}
+    ),
 }
 
 

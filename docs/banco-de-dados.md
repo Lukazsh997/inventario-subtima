@@ -2,7 +2,7 @@
 
 PostgreSQL 17. O esquema é versionado por migrações do Django (`src/apps/*/migrations`) e nunca é alterado manualmente.
 
-## Tabelas (versão 1.1.0)
+## Tabelas (versão 1.2.0)
 
 | Tabela | Conteúdo | Regras no banco |
 |---|---|---|
@@ -25,6 +25,9 @@ PostgreSQL 17. O esquema é versionado por migrações do Django (`src/apps/*/mi
 | `documents_documentstatuschange` | Histórico de situação de cada termo (de, para, quem, quando, observação) | — |
 | `helpdesk_ticket` | Chamados: número `CH-AAAA-NNNNNN`, assunto, descrição, categoria, prioridade, situação (novo, em atendimento, aguardando, resolvido, cancelado), setor, solicitante, equipamento, responsável, aberto por, motivo da espera, solução, datas de início e resolução | Número único; setor, solicitante e equipamento com `PROTECT` |
 | `helpdesk_ticketevent` | Linha do tempo de cada chamado: abertura, mudanças de situação (de/para), responsável, edições e comentários | **Imutável** (gatilhos rejeitam UPDATE/DELETE) |
+| `tasks_task` | Tarefas da caixa de cada usuário: responsável, criada por, título, informações, projeto, status, prioridade, prazo, concluída em, arquivada | Responsável e autor com `PROTECT`; não há exclusão, só arquivamento |
+| `tasks_taskattachment` | Arquivos e fotos das tarefas: nome original, tamanho, se é imagem, quem enviou. O arquivo fica no volume de dados (`/data/media/tarefas/AAAA/MM/`) com nome aleatório e entra no backup | Download só por quem pode ver a tarefa |
+| `tasks_taskupdate` | Atualizações e histórico de cada tarefa (criação, alterações campo a campo, arquivos, comentários) | **Imutável** (gatilhos rejeitam UPDATE/DELETE) |
 | `core_numbersequence` | Contador anual dos números de operação, termos e chamados | Incremento atômico (`INSERT … ON CONFLICT`) |
 | `audit_auditlog` | Auditoria: data, usuário, ação, entidade, resumo, alterações (JSON de/para), IP | **Somente inserção**: gatilhos rejeitam `UPDATE` e `DELETE` |
 

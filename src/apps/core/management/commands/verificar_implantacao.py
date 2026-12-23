@@ -33,6 +33,8 @@ COUNTED = [
     ("movimentos", "inventory_stockmovement"),
     ("termos", "documents_generateddocument"),
     ("chamados", "helpdesk_ticket"),
+    ("tarefas", "tasks_task"),
+    ("anexos_tarefas", "tasks_taskattachment"),
     ("auditoria", "audit_auditlog"),
 ]
 APPEND_ONLY = [
@@ -41,6 +43,7 @@ APPEND_ONLY = [
     "inventory_stockmovement",
     "inventory_operationaccessory",
     "helpdesk_ticketevent",
+    "tasks_taskupdate",
 ]
 MARKER = ".marcador-persistencia"
 

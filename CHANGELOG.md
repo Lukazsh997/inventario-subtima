@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.2.0] - 2026-12-22
+
+### Adicionado
+- **Caixa de tarefas** para cada usuário com login (menu Tarefas), no estilo monday.com:
+  - tabela agrupada por prazo (atrasadas, hoje, 7 dias, mais adiante, sem prazo, concluídas), por status, por projeto ou, para o administrador, por responsável;
+  - status (A fazer, Em andamento, Parado, Concluído) e prioridade (Baixa a Crítica) em células coloridas editáveis com um clique; prazo e projeto editáveis na própria linha; adição rápida por grupo; barra de distribuição de status;
+  - quadro Kanban por status com arrastar e soltar;
+  - página da tarefa com informações, arquivos e fotos (arrastar e soltar, várias de uma vez, galeria de fotos), atualizações e histórico imutável de cada alteração;
+  - arquivamento em vez de exclusão; contador de tarefas atrasadas ou para hoje no menu.
+- **Tarefas da equipe** (administrador/coordenação): resumo por pessoa (em aberto, atrasadas, hoje, paradas, concluídas na semana), acesso às tarefas de cada um, criação de tarefas para qualquer usuário e troca de responsável.
+- Permissões `tasks.own` (todos os perfis) e `tasks.all` (Administrador).
+- Anexos: só tipos de documento e imagem conhecidos (sem executáveis, SVG ou HTML), até 15 MB; fotos têm o conteúdo conferido; download só por quem pode ver a tarefa, com cabeçalhos que impedem execução no navegador. Os arquivos ficam no volume de dados e entram no backup.
+
+### Corrigido
+- Menu lateral: com os novos itens, a parte de baixo (Organização, Administração, usuário e Sair) ficava fora da tela e não rolava. Agora a lista do menu rola dentro da barra, e o nome do sistema e o bloco do usuário ficam sempre visíveis.
+- A tabela de toners usada por `carregar_suprimentos` não estava no repositório (o `.gitignore` ignorava qualquer pasta `data/`), e o comando falhava no servidor. O arquivo foi recriado a partir da tabela original; as tintas Epson aparecem com o código da tabela e a cor, sem o código completo do fabricante.
+
 ## [1.1.0] - 2026-12-04
 
 ### Adicionado

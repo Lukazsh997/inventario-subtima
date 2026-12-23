@@ -1,0 +1,7 @@
+{# Célula colorida com menu (status ou prioridade). Espera: t, field, value, label, css, options #}
+<div class="dropdown">
+  <button class="task-pill {{ css }}" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ field_label }}: {{ label }}">{{ label }}</button>
+  <ul class="dropdown-menu task-pill-menu">
+    {% for v, l in options %}<li><button class="dropdown-item" type="button" data-set-field="{{ field }}" data-value="{{ v }}"><span class="task-swatch {{ prefix }}{{ v }}"></span>{{ l }}</button></li>{% endfor %}
+  </ul>
+</div>

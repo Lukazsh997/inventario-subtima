@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Tarefas da equipe{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Tarefas da equipe</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'tasks:list' %}?usuario=todos&amp;agrupar=responsavel"><i class="bi bi-table"></i> Todas as tarefas</a>
+    <a class="btn btn-primary" href="{% url 'tasks:create' %}"><i class="bi bi-plus-lg"></i> Nova tarefa</a>
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg"><div class="card stat-card"><div class="card-body"><div class="stat-label">Em aberto</div><div class="stat-value">{{ totals.open_n }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card stat-card"><div class="card-body"><div class="stat-label">Atrasadas</div><div class="stat-value{% if totals.late_n %} text-danger{% endif %}">{{ totals.late_n }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card stat-card"><div class="card-body"><div class="stat-label">Vencem hoje</div><div class="stat-value">{{ totals.today_n }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card stat-card"><div class="card-body"><div class="stat-label">Paradas</div><div class="stat-value">{{ totals.stuck_n }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card stat-card"><div class="card-body"><div class="stat-label">Concluídas em 7 dias</div><div class="stat-value text-success">{{ totals.done7_n }}</div></div></div></div>
+</div>
+<div class="table-responsive">
+<table class="table table-app table-hover border rounded mb-0 align-middle">
+  <thead><tr><th>Usuário</th><th class="text-end">Em aberto</th><th class="text-end">Atrasadas</th><th class="text-end">Hoje</th><th class="text-end">Paradas</th><th class="text-end d-none d-md-table-cell">Concluídas (7 dias)</th><th class="d-none d-lg-table-cell" style="width: 28%">Situação</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="{% url 'tasks:list' %}?usuario={{ r.user.pk }}">{{ r.user.full_name|default:r.user.username }}</a><div class="small text-secondary">{{ r.user.get_role_display }}</div></td>
+      <td class="text-end">{{ r.user.open_n }}</td>
+      <td class="text-end{% if r.user.late_n %} text-danger fw-semibold{% endif %}">{{ r.user.late_n }}</td>
+      <td class="text-end">{{ r.user.today_n }}</td>
+      <td class="text-end{% if r.user.stuck_n %} text-danger{% endif %}">{{ r.user.stuck_n }}</td>
+      <td class="text-end d-none d-md-table-cell">{{ r.user.done7_n }}</td>
+      <td class="d-none d-lg-table-cell">{% if r.user.open_n %}<div class="task-battery mt-0">{% for b in r.bars %}{% if b.n %}<span class="st-{{ b.status }}" style="width: {{ b.pct|stringformat:'.1f' }}%" title="{{ b.label }}: {{ b.n }}"></span>{% endif %}{% endfor %}</div>{% else %}<span class="small text-secondary">nada em aberto</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="small text-secondary mt-2">Clique no nome para ver e editar as tarefas da pessoa. Você também pode criar tarefas para qualquer usuário.</p>
+{% endblock %}

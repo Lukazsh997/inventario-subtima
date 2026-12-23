@@ -25,6 +25,11 @@ def snapshot(instance: models.Model, fields: list[str]) -> dict:
     return {field: _serialize(getattr(instance, field)) for field in fields}
 
 
+def snapshot_values(values: dict, fields: list[str]) -> dict:
+    """Como snapshot(), mas a partir de valores já guardados (ex.: antes de uma alteração)."""
+    return {field: _serialize(values.get(field)) for field in fields}
+
+
 def diff(before: dict, after: dict) -> dict:
     return {key: {"de": before.get(key), "para": after.get(key)} for key in after if before.get(key) != after.get(key)}
 

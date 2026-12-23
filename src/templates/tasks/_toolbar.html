@@ -1,0 +1,50 @@
+<div class="page-header">
+  <div>
+    <h1>{% if sees_all and f.usuario == "todos" %}Tarefas de toda a equipe{% elif selected_user and selected_user.pk != request.user.pk %}Tarefas de {{ selected_user.full_name }}{% else %}Minhas tarefas{% endif %}</h1>
+    {% if f.arquivadas == "1" %}<div class="small text-secondary">Mostrando as arquivadas</div>{% endif %}
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <div class="btn-group" role="group" aria-label="Visualização">
+      <a class="btn btn-outline-secondary {% if view == 'list' %}active{% endif %}" href="{% url 'tasks:list' %}?{{ request.GET.urlencode }}"><i class="bi bi-table"></i> Tabela</a>
+      <a class="btn btn-outline-secondary {% if view == 'board' %}active{% endif %}" href="{% url 'tasks:board' %}?{{ request.GET.urlencode }}"><i class="bi bi-kanban"></i> Quadro</a>
+    </div>
+    {% if sees_all %}<a class="btn btn-outline-secondary" href="{% url 'tasks:team' %}"><i class="bi bi-people"></i> Equipe</a>{% endif %}
+    <a class="btn btn-primary" href="{% url 'tasks:create' %}{% if selected_user %}?usuario={{ selected_user.pk }}{% endif %}"><i class="bi bi-plus-lg"></i> Nova tarefa</a>
+  </div>
+</div>
+<form class="row g-2 mb-3 align-items-center" method="get">
+  <div class="col-12 col-lg-3"><input class="form-control" type="search" name="q" value="{{ f.q }}" placeholder="Buscar tarefa, informação ou projeto" aria-label="Buscar"></div>
+  {% if sees_all %}
+  <div class="col-6 col-lg-2">
+    <select name="usuario" class="form-select" aria-label="Usuário" onchange="this.form.submit()">
+      <option value="">Minhas tarefas</option>
+      <option value="todos" {% if f.usuario == "todos" %}selected{% endif %}>Toda a equipe</option>
+      {% for u in users %}{% if u.pk != request.user.pk %}<option value="{{ u.pk }}" {% if f.usuario == u.pk|stringformat:"d" %}selected{% endif %}>{{ u.full_name|default:u.username }}</option>{% endif %}{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="col-6 col-lg-2">
+    <select name="status" class="form-select" aria-label="Status" onchange="this.form.submit()">
+      <option value="">Todos os status</option>
+      <option value="abertas" {% if f.status == "abertas" %}selected{% endif %}>Não concluídas</option>
+      {% for v, l in statuses %}<option value="{{ v }}" {% if f.status == v %}selected{% endif %}>{{ l }}{% if v == "concluido" %} (todas){% endif %}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-lg-2">
+    <select name="projeto" class="form-select" aria-label="Projeto" onchange="this.form.submit()">
+      <option value="">Todos os projetos</option>
+      {% for p in topics %}<option value="{{ p }}" {% if f.projeto == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select>
+  </div>
+  {% if view == "list" %}
+  <div class="col-6 col-lg-2">
+    <select name="agrupar" class="form-select" aria-label="Agrupar por" onchange="this.form.submit()">
+      {% for k, l in groupings.items %}{% if k != "responsavel" or sees_all %}<option value="{{ k }}" {% if f.agrupar == k %}selected{% endif %}>Agrupar: {{ l }}</option>{% endif %}{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="col-auto">
+    <div class="form-check"><input class="form-check-input" type="checkbox" name="arquivadas" value="1" id="arq" {% if f.arquivadas == "1" %}checked{% endif %} onchange="this.form.submit()"><label class="form-check-label small" for="arq">Arquivadas</label></div>
+  </div>
+</form>
+<datalist id="topic-options">{% for p in topics %}<option value="{{ p }}">{% endfor %}</datalist>

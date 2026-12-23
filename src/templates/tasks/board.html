@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Tarefas — quadro{% endblock %}
+{% block content %}
+{% with view="board" %}{% include "tasks/_toolbar.html" %}{% endwith %}
+<div class="kanban" id="kanban" data-csrf="{{ csrf_token }}">
+  {% for c in columns %}
+  <section class="kanban-col" data-status="{{ c.status }}" data-label="{{ c.label }}" data-note="" aria-label="{{ c.label }}">
+    <header class="kanban-col-head task-col-{{ c.status }}"><span>{{ c.label }}</span><span class="badge rounded-pill text-bg-light" data-role="count">{{ c.tickets|length }}</span></header>
+    <div class="kanban-list" data-role="list">
+      {% for t in c.tickets %}{% include "tasks/_card.html" %}{% endfor %}
+      <p class="kanban-empty"{% if c.tickets %} hidden{% endif %}>Nenhuma tarefa.</p>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="kanbanToast" class="toast text-bg-danger" role="alert" aria-live="assertive"><div class="toast-body" id="kanbanToastBody"></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/kanban.js' %}"></script>{% endblock %}
