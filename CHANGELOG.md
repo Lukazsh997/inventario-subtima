@@ -16,6 +16,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Anexos: só tipos de documento e imagem conhecidos (sem executáveis, SVG ou HTML), até 15 MB; fotos têm o conteúdo conferido; download só por quem pode ver a tarefa, com cabeçalhos que impedem execução no navegador. Os arquivos ficam no volume de dados e entram no backup.
 
 ### Corrigido
+- Menu lateral: com os novos itens, a parte de baixo (Organização, Administração, usuário e Sair) ficava fora da tela e não rolava. Agora a lista do menu rola dentro da barra, e o nome do sistema e o bloco do usuário ficam sempre visíveis.
 - A tabela de toners usada por `carregar_suprimentos` não estava no repositório (o `.gitignore` ignorava qualquer pasta `data/`), e o comando falhava no servidor. O arquivo foi recriado a partir da tabela original; as tintas Epson aparecem com o código da tabela e a cor, sem o código completo do fabricante.
 
 ## [1.1.0] - 2026-12-04

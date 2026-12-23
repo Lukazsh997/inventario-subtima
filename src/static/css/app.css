@@ -26,12 +26,12 @@
   text-transform: uppercase;
   letter-spacing: .05em;
   opacity: .6;
-  padding: 1rem .75rem .35rem;
+  padding: .8rem .75rem .25rem;
 }
 .app-sidebar .nav-link {
   color: rgba(255,255,255,.85);
   border-radius: .375rem;
-  padding: .5rem .75rem;
+  padding: .42rem .75rem;
   display: flex;
   gap: .6rem;
   align-items: center;
@@ -54,7 +54,6 @@
 .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; background: var(--app-sidebar); }
 .login-card { width: 100%; max-width: 400px; }
 
-.app-sidebar .offcanvas-body { overflow-y: auto; }
 .scanner-view { width: 100%; min-height: 260px; background: #111; border-radius: .5rem; overflow: hidden; }
 .badge-status-disponivel { background: #198754; }
 .badge-status-em_uso { background: #0d6efd; }
@@ -187,3 +186,15 @@ button.task-pill:hover { filter: brightness(.93); }
 .task-title-cell { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 991.98px) { .task-table col.tc-topic, .task-table col.tc-upd { width: 0; } }
 @media (min-width: 992px) and (max-width: 1199.98px) { .task-table col.tc-upd { width: 0; } }
+
+/* Menu lateral: o nome do sistema fica no topo e o usuário/Sair no rodapé, sempre visíveis;
+   a lista de páginas rola quando não cabe na altura da tela. */
+.app-sidebar .offcanvas-body { overflow-y: auto; }
+@media (min-width: 992px) {
+  .app-sidebar .offcanvas-body { height: 100%; overflow: hidden; }
+  .app-sidebar .offcanvas-body > .nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; flex-wrap: nowrap; padding-bottom: .5rem; }
+  .app-sidebar .app-brand, .app-sidebar .app-user { flex-shrink: 0; }
+}
+.app-sidebar .nav { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.app-sidebar .nav::-webkit-scrollbar { width: 6px; }
+.app-sidebar .nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 3px; }
